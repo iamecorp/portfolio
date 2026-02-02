@@ -1,0 +1,41 @@
+# История команд терминала Ubuntu для задания
+
+# Задание 1: Создание файлов с животными
+cat > "Домашние животные.txt" << EOF
+Собака
+Кошка
+Хомяк
+EOF
+
+cat > "Вьючные животные.txt" << EOF
+Лошадь
+Верблюд
+Осел
+EOF
+
+cat "Домашние животные.txt" "Вьючные животные.txt" > "Друзья человека.txt"
+cat "Друзья человека.txt"
+mv "Друзья человека.txt" "Новое имя.txt"
+
+# Задание 2: Создание директории и перемещение
+mkdir animal_files
+mv "Новое имя.txt" animal_files/
+ls -la animal_files/
+
+# Задание 3: MySQL репозиторий
+sudo apt update
+# Добавление репозитория MySQL
+wget https://dev.mysql.com/get/mysql-apt-config_0.8.24-1_all.deb
+sudo dpkg -i mysql-apt-config_0.8.24-1_all.deb
+sudo apt update
+sudo apt install mysql-common -y
+
+# Задание 4: Работа с dpkg
+sudo dpkg -i example_package.deb
+sudo apt-get install -f
+sudo dpkg -r example_package
+sudo dpkg -P example_package
+
+# Просмотр истории команд
+history > command_history.txt
+

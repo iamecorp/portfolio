@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление рецепта - Сайт рецептов{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <h1>Удаление рецепта</h1>
+    
+    <p style="margin: 1.5rem 0; font-size: 1.1rem;">
+        Вы уверены, что хотите удалить рецепт <strong>"{{ recipe.title }}"</strong>?
+    </p>
+    
+    <p style="color: #dc3545; margin-bottom: 2rem;">
+        Это действие нельзя отменить!
+    </p>
+
+    <form method="post" style="display: flex; gap: 1rem;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{% url 'recipe_detail' recipe.pk %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}
+
+

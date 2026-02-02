@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Сайт рецептов{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <h1>{{ title }}</h1>
+
+    <form method="post" enctype="multipart/form-data" style="margin-top: 2rem;">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            {{ form.title }}
+            {% if form.title.errors %}
+                <ul class="errorlist">
+                    {% for error in form.title.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+            {{ form.description }}
+            {% if form.description.errors %}
+                <ul class="errorlist">
+                    {% for error in form.description.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.cooking_steps.id_for_label }}">{{ form.cooking_steps.label }}</label>
+            {{ form.cooking_steps }}
+            {% if form.cooking_steps.errors %}
+                <ul class="errorlist">
+                    {% for error in form.cooking_steps.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.cooking_time.id_for_label }}">{{ form.cooking_time.label }}</label>
+            {{ form.cooking_time }}
+            {% if form.cooking_time.errors %}
+                <ul class="errorlist">
+                    {% for error in form.cooking_time.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+            {{ form.image }}
+            {% if form.image.errors %}
+                <ul class="errorlist">
+                    {% for error in form.image.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% if recipe and recipe.image %}
+                <p style="margin-top: 0.5rem; color: #666;">Текущее изображение: <a href="{{ recipe.image.url }}" target="_blank">{{ recipe.image.name }}</a></p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>{{ form.categories.label }}</label>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.5rem; margin-top: 0.5rem;">
+                {% for checkbox in form.categories %}
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        {{ checkbox.tag }}
+                        <label for="{{ checkbox.id_for_label }}" style="margin: 0; font-weight: normal;">{{ checkbox.choice_label }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+            {% if form.categories.errors %}
+                <ul class="errorlist">
+                    {% for error in form.categories.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn">Сохранить</button>
+            {% if recipe %}
+                <a href="{% url 'recipe_detail' recipe.pk %}" class="btn btn-secondary">Отмена</a>
+            {% else %}
+                <a href="{% url 'home' %}" class="btn btn-secondary">Отмена</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+

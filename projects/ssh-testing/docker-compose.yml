@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  linux-test:
+    build: .
+    container_name: ssh-test-server
+    hostname: ssh-test-server
+    ports:
+      - "2222:22"
+    privileged: true

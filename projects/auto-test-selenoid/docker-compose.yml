@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  selenoid:
+    image: aerokube/selenoid:latest-release
+    container_name: selenoid
+    ports:
+      - "4444:4444"
+    volumes:
+      - //var/run/docker.sock:/var/run/docker.sock
+      - ./browsers.json:/etc/selenoid/browsers.json:ro
+    command: ["-conf", "/etc/selenoid/browsers.json", "-limit", "5", "-timeout", "2m"]
+    networks:
+      - selenoid-network
+    privileged: true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  selenoid-ui:
+    image: aerokube/selenoid-ui:latest-release
+    container_name: selenoid-ui
+    ports:
+      - "8081:8080"
+    depends_on:
+      - selenoid
+    networks:
+      - selenoid-network
+
+networks:
+  selenoid-network:
+    driver: bridge
+

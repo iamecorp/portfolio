@@ -1,0 +1,13 @@
+ssh:
+  host: localhost
+  port: 2222
+  username: user2
+  password: password123
+
+package:
+  name: htop
+
+test:
+  log_dir: logs
+  system_log_file: system.log
+

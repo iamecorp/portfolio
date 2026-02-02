@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Все рецепты - Сайт рецептов{% endblock %}
+
+{% block content %}
+<h1>Все рецепты</h1>
+
+<div style="background: white; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <form method="get" style="display: flex; gap: 1rem; align-items: end; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 200px;">
+            <label for="search" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Поиск:</label>
+            <input type="text" name="search" id="search" value="{{ search_query }}" placeholder="Название или описание..." class="form-control">
+        </div>
+        <div style="flex: 1; min-width: 200px;">
+            <label for="category" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Категория:</label>
+            <select name="category" id="category" class="form-control">
+                <option value="">Все категории</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <button type="submit" class="btn">Найти</button>
+            <a href="{% url 'recipe_list' %}" class="btn btn-secondary" style="margin-left: 0.5rem;">Сбросить</a>
+        </div>
+    </form>
+</div>
+
+{% if page_obj %}
+    <div class="recipe-grid">
+        {% for recipe in page_obj %}
+            <div class="recipe-card">
+                {% if recipe.image %}
+                    <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}">
+                {% else %}
+                    <div style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                        🍳
+                    </div>
+                {% endif %}
+                <div class="recipe-card-body">
+                    <h3 class="recipe-card-title">
+                        <a href="{% url 'recipe_detail' recipe.pk %}">{{ recipe.title }}</a>
+                    </h3>
+                    <p style="color: #666; margin: 0.5rem 0;">{{ recipe.description|truncatewords:15 }}</p>
+                    <div class="recipe-meta">
+                        <div>⏱️ {{ recipe.cooking_time }} мин.</div>
+                        <div>👤 {{ recipe.author.username }}</div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+        <div style="margin-top: 2rem; text-align: center;">
+            <div style="display: inline-flex; gap: 0.5rem;">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if selected_category %}&category={{ selected_category }}{% endif %}" class="btn btn-secondary">← Назад</a>
+                {% endif %}
+                <span style="padding: 10px 20px; background: white; border-radius: 4px; display: inline-block;">
+                    Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+                </span>
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if selected_category %}&category={{ selected_category }}{% endif %}" class="btn btn-secondary">Вперед →</a>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+{% else %}
+    <div style="text-align: center; padding: 3rem; background: white; border-radius: 8px; margin-top: 2rem;">
+        <p style="font-size: 1.2rem; color: #666;">Рецепты не найдены.</p>
+    </div>
+{% endif %}
+{% endblock %}
+
+
